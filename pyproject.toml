@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taskboard"
+version = "0.1.0"
+description = "Trello-like task board with FastAPI and SQLite"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.100.0",
+    "uvicorn>=0.23.0",
+    "sqlalchemy>=2.0.0",
+    "aiosqlite>=0.19.0",
+    "jinja2>=3.1.0",
+    "python-multipart>=0.0.6",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["taskboard*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"

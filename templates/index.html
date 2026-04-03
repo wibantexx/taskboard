@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskBoard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <h1 class="logo">TaskBoard</h1>
+            <button class="btn btn-primary" id="newBoardBtn">+ New Board</button>
+        </div>
+    </header>
+
+    <main id="app">
+        <!-- Главная страница — список досок -->
+        <div id="homePage">
+            <h2 class="page-title">My Boards</h2>
+            <div id="boardsList" class="boards-grid"></div>
+        </div>
+
+        <!-- Страница доски -->
+        <div id="boardPage" class="hidden">
+            <div class="board-header">
+                <button class="btn btn-ghost" id="backBtn">← Back</button>
+                <h2 id="boardTitle" class="board-title"></h2>
+                <button class="btn btn-secondary" id="addColumnBtn">+ Add Column</button>
+            </div>
+            <div id="columnsContainer" class="columns-container"></div>
+        </div>
+    </main>
+
+    <!-- Модальное окно -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <h3 id="modalTitle" class="modal-title"></h3>
+            <div id="modalBody"></div>
+            <div class="modal-actions">
+                <button class="btn btn-ghost" id="modalCancel">Cancel</button>
+                <button class="btn btn-primary" id="modalConfirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

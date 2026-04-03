@@ -1,0 +1,337 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #1a1a2e;
+    --bg2: #16213e;
+    --bg3: #0f3460;
+    --card: #1e1e2e;
+    --card2: #2a2a3e;
+    --accent: #4f8ef7;
+    --accent2: #3a7bd5;
+    --text: #e0e0e0;
+    --text2: #9090a0;
+    --danger: #f74f4f;
+    --success: #4ff7a0;
+    --radius: 10px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--bg3);
+    padding: 16px 24px;
+}
+
+.header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 1px;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+
+.page-title {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: var(--text2);
+}
+
+/* Кнопки */
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+}
+
+.btn-primary:hover { background: var(--accent2); }
+
+.btn-secondary {
+    background: var(--card2);
+    color: var(--text);
+}
+
+.btn-secondary:hover { background: var(--bg3); }
+
+.btn-ghost {
+    background: transparent;
+    color: var(--text2);
+}
+
+.btn-ghost:hover { color: var(--text); background: var(--card2); }
+
+.btn-danger {
+    background: transparent;
+    color: var(--danger);
+    font-size: 12px;
+    padding: 4px 8px;
+}
+
+.btn-danger:hover { background: rgba(247, 79, 79, 0.1); }
+
+/* Доски */
+.boards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.board-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 20px;
+    cursor: pointer;
+    border: 1px solid var(--card2);
+    transition: all 0.2s;
+}
+
+.board-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.board-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.board-card p {
+    font-size: 12px;
+    color: var(--text2);
+}
+
+.board-card-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
+}
+
+/* Страница доски */
+.board-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.board-title {
+    flex: 1;
+    font-size: 20px;
+}
+
+.columns-container {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 16px;
+    align-items: flex-start;
+}
+
+/* Колонки */
+.column {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px;
+    min-width: 280px;
+    max-width: 280px;
+    border: 1px solid var(--card2);
+}
+
+.column-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.column-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.column-count {
+    background: var(--card2);
+    color: var(--text2);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+}
+
+.cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 40px;
+}
+
+.add-card-btn {
+    width: 100%;
+    margin-top: 8px;
+    text-align: left;
+    color: var(--text2);
+    font-size: 13px;
+}
+
+.add-card-btn:hover { color: var(--text); }
+
+/* Карточки */
+.card {
+    background: var(--card2);
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+}
+
+.card:hover { transform: translateX(2px); }
+
+.card.color-blue { border-left-color: #4f8ef7; }
+.card.color-green { border-left-color: #4ff7a0; }
+.card.color-red { border-left-color: #f74f4f; }
+.card.color-yellow { border-left-color: #f7d44f; }
+.card.color-purple { border-left-color: #a44ff7; }
+
+.card-title {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.card-desc {
+    font-size: 12px;
+    color: var(--text2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Модальное окно */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.hidden { display: none; }
+
+.modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+    position: relative;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px;
+    width: 400px;
+    border: 1px solid var(--card2);
+}
+
+.modal-title {
+    font-size: 16px;
+    margin-bottom: 16px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+/* Формы */
+input, textarea, select {
+    width: 100%;
+    background: var(--bg2);
+    border: 1px solid var(--card2);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 12px;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--accent);
+}
+
+textarea { resize: vertical; min-height: 80px; }
+
+label {
+    font-size: 12px;
+    color: var(--text2);
+    margin-bottom: 4px;
+    display: block;
+}
+
+.color-picker {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.color-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.color-dot.selected { border-color: white; transform: scale(1.2); }
+.color-dot.default { background: var(--card2); }
+.color-dot.blue { background: #4f8ef7; }
+.color-dot.green { background: #4ff7a0; }
+.color-dot.red { background: #f74f4f; }
+.color-dot.yellow { background: #f7d44f; }
+.color-dot.purple { background: #a44ff7; }
+
+.hidden { display: none !important; }
+
+.empty-state {
+    text-align: center;
+    color: var(--text2);
+    padding: 40px;
+    font-size: 14px;
+}
